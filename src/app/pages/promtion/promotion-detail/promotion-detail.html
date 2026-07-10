@@ -1,0 +1,83 @@
+<form nz-form [nzLayout]="'vertical'" [formGroup]="validateForm" (ngSubmit)="handleOk()">
+     <div nz-row [nzGutter]="16">
+
+          <div nz-col nzXs="24" nzSm="24" nzMd="8" nzLg="6">
+               <nz-form-item>
+                    <nz-form-label nzRequired>STT</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập STT!">
+                         <nz-input-number class="w-100" formControlName="STT" nzMin="1" />
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzSm="24" nzMd="8" nzLg="6">
+               <nz-form-item>
+                    <nz-form-label nzRequired>Mã khuyến mại</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Mã!">
+                         <input nz-input formControlName="PromotionCode" />
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+
+          <div nz-col nzXs="24" nzSm="24" nzMd="8" nzLg="12">
+               <nz-form-item>
+                    <nz-form-label>Tên khuyến mại</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                         <input nz-input formControlName="PromotionName" />
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+
+     </div>
+
+     <div nz-row [nzGutter]="16">
+
+          <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24">
+               <nz-form-item>
+                    <nz-form-label nzRequired>Mô tả</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Mô tả!">
+                         <textarea nz-input formControlName="PromotionContent" rows="5"></textarea>
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+     </div>
+
+     <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzSm="24" nzMd="12" nzLg="12">
+               <nz-form-item>
+                    <nz-form-label>Ngày bắt đầu</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Mã!">
+                         <!-- <input nz-input formControlName="DateStart" /> -->
+                         <nz-date-picker class="w-100" formControlName="DateStart" [nzFormat]="dateFormat"
+                              [nzShowTime]="{ nzFormat: 'HH:mm' }"></nz-date-picker>
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+
+          <div nz-col nzXs="24" nzSm="24" nzMd="12" nzLg="12">
+               <nz-form-item>
+                    <nz-form-label nzRequired>Ngày kết thúc</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Ngày kết thúc!">
+                         <!-- <input nz-input formControlName="DateEnd" /> -->
+                         <nz-date-picker class="w-100" formControlName="DateEnd" [nzFormat]="dateFormat"
+                              [nzShowTime]="{ nzFormat: 'HH:mm' }" [nzDisabledDate]="disabledDate">
+                         </nz-date-picker>
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24">
+               <nz-form-item>
+                    <nz-form-control nzErrorTip="Vui lòng chọn ảnh!">
+                         <nz-upload class="w-100" nzAction="https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload"
+                              nzListType="picture" [(nzFileList)]="promotionFiles" [nzRemove]="onRemoveFile">
+                              <button nz-button type="button">
+                                   <nz-icon nzType="upload" />
+                                   Chọn ảnh
+                              </button>
+                         </nz-upload>
+                    </nz-form-control>
+
+               </nz-form-item>
+          </div>
+
+     </div>
+</form>

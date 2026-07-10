@@ -1,0 +1,120 @@
+<p-menubar [model]="menuBars">
+     <ng-template pTemplate="item" let-item>
+          <a class="p-menuitem-link fw-bold" [ngClass]="item.styleClass">
+               <i [class]="item.icon"></i>
+               <span class="p-menuitem-text ">{{ item.label }}</span>
+          </a>
+     </ng-template>
+
+     <ng-template #end>
+          <div class="flex items-center gap-2">
+               <button nz-button nzType="default" nzShape="circle">
+                    <nz-icon nzType="search" />
+               </button>
+          </div>
+     </ng-template>
+</p-menubar>
+
+<div class="card mt-2 p-0">
+     <!-- <p-contextMenu #cm [model]="contextMenu" [target]="'td'"></p-contextMenu> -->
+     <p-treetable class="p-treetable-sm" [value]="categorys" [columns]="cols" [scrollable]="true"
+          [tableStyle]="{ 'min-width': '50rem' }" [loading]="false" sortMode="multiple" [resizableColumns]="true"
+          columnResizeMode="expand" showGridlines selectionMode="single" [(selection)]="selectedNode"
+          [(contextMenuSelection)]="selectedNode">
+          <ng-template #header let-columns>
+               <tr>
+                    @for (col of columns; track col) {
+                    <th ttResizableColumn>
+                         {{ col.header }}
+                    </th>
+                    }
+               </tr>
+          </ng-template>
+          <ng-template #body let-rowNode let-rowData="rowData" let-columns="columns">
+               <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode" [ttContextMenuRow]="rowNode">
+                    @for (col of columns; let first = $first; track col) {
+                    <td>
+                         @if (first) {
+                         <div class="flex items-center gap-2">
+                              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                              <span>{{ rowData[col.field] }}</span>
+                         </div>
+                         } @else {
+                         {{ rowData[col.field] }}
+                         }
+                    </td>
+                    }
+               </tr>
+          </ng-template>
+     </p-treetable>
+</div>
+
+<nz-modal [(nzVisible)]="visibleModal" nzTitle="Chi tiết danh mục" [nzContent]="modalContent" [nzFooter]="modalFooter"
+     (nzOnCancel)="handleCancel()">
+
+     <ng-template #modalContent>
+          <form nz-form [nzLayout]="'vertical'" [formGroup]="validateForm" (ngSubmit)="handleOk()">
+               <div nz-row [nzGutter]="16">
+                    <div nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="8">
+                         <nz-form-item>
+                              <nz-form-label>Stt</nz-form-label>
+                              <nz-form-control nzErrorTip="Vui lòng nhập Stt!">
+                                   <nz-input-number class="w-100" formControlName="STT" nzMin="1" />
+                              </nz-form-control>
+                         </nz-form-item>
+                    </div>
+
+                    <div nz-col nzXs="24" nzSm="12" nzMd="16" nzLg="16">
+                         <nz-form-item>
+                              <nz-form-label>Mã danh mục</nz-form-label>
+                              <nz-form-control nzErrorTip="Vui lòng nhập Mã!">
+                                   <input nz-input formControlName="CategoryCode" />
+                              </nz-form-control>
+                         </nz-form-item>
+                    </div>
+               </div>
+
+
+               <nz-form-item>
+                    <nz-form-label>Tên danh mục</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                         <input nz-input formControlName="CategoryName" />
+                    </nz-form-control>
+               </nz-form-item>
+               <nz-form-item>
+                    <nz-form-label>Danh mục cha</nz-form-label>
+                    <nz-form-control nzErrorTip="">
+                         <!-- <input nz-input formControlName="parentId" placeholder="input placeholder" /> -->
+                         <nz-tree-select [nzNodes]="categoryNodes" nzShowSearch nzPlaceHolder="Danh mục cha"
+                              nzVirtualHeight="20vh" nzHideUnMatched="true" formControlName="ParentID" />
+                    </nz-form-control>
+               </nz-form-item>
+
+               <nz-form-item>
+                    <!-- <nz-form-label [nzSpan]="isHorizontal ? 4 : null">Hoạt động</nz-form-label> -->
+                    <nz-form-control nzErrorTip="">
+                         <!-- <input nz-input formControlName="isDeleted" placeholder="input placeholder" /> -->
+                         <label nz-checkbox formControlName="IsDeleted">Hoạt động</label>
+                    </nz-form-control>
+               </nz-form-item>
+               <nz-form-item>
+                    <nz-upload class="w-100" nzAction="https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload"
+                         nzListType="picture" [(nzFileList)]="categoryFiles" [nzRemove]="onRemoveFile">
+                         <button nz-button type="button">
+                              <nz-icon nzType="upload" />
+                              Chọn ảnh
+                         </button>
+                    </nz-upload>
+               </nz-form-item>
+          </form>
+     </ng-template>
+
+     <ng-template #modalFooter>
+          <button nz-button nzType="default" nzDanger (click)="handleCancel()">
+               <nz-icon nzType="close" nzTheme="outline" /> Hủy
+          </button>
+          <button nz-button nzType="primary" (click)="handleOk()" [nzLoading]="loading()">
+               <nz-icon nzType="save" nzTheme="outline" /> Lưu
+          </button>
+     </ng-template>
+</nz-modal>

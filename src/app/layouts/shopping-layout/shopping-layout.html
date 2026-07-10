@@ -1,0 +1,176 @@
+<header>
+     <div class="header-top ">
+          <div class="container">
+               <div class="row py-2">
+                    <div class="col-9 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                         Velit,
+                         at?</div>
+                    <div class="col-3 header-login">
+                         <div class="d-flex justify-content-center align-items-center">
+                              <i class="fa-solid fa-user header-login-icon"></i>
+                              <a href="#" class="header-link">Đăng nhập</a>
+                              <span class="px-2">|</span>
+                              <a href="#" class="header-link">Đăng ký</a>
+                         </div>
+                    </div>
+               </div>
+          </div>
+
+          <div class="header-container">
+               <!-- <div class="card sticky">
+                    <p-megamenu [model]="megaMenuItems">
+                    </p-megamenu>
+               </div> -->
+
+               <div class="card container">
+                    <p-megamenu [model]="megaMenuItems" styleClass="custom-megamenu">
+
+                         <!-- Login bên trái -->
+                         <ng-template #start>
+                              <a routerLink="/home">
+                                   <img [src]="logoURL" height="100">
+                              </a>
+                         </ng-template>
+
+                         <!-- Avatar bên phải -->
+                         <ng-template #end>
+
+                              <nz-input-search nzAllowClear (nzSearch)="onSearch($event)">
+                                   <input nz-input [(ngModel)]="keyword" placeholder="Bạn đang muốn tìm kiếm gì?"
+                                        (ngModelChange)="onChange($event)" [nzAutocomplete]="auto" />
+                                   <nz-autocomplete [nzDataSource]="autoCompleteKeywords" #auto></nz-autocomplete>
+                              </nz-input-search>
+
+                              <a nz-dropdown [nzDropdownMenu]="menu" [nzTrigger]="'click'"
+                                   [nzVisible]="isVisibleShopingCard" nzClickHide="true" class="ms-2">
+                                   <nz-badge [nzCount]="totalQuantity()">
+                                        <i class="fa-solid fa-cart-shopping fa-xl text-light"></i>
+                                   </nz-badge>
+                              </a>
+                              <nz-dropdown-menu #menu="nzDropdownMenu">
+                                   <nz-card [nzTitle]="nzTitleCard" [nzExtra]="extraTemplate">
+                                        <app-shopping-cart></app-shopping-cart>
+                                   </nz-card>
+
+                                   <ng-template #nzTitleCard>
+                                        <p class="m-0 fw-bold">Giỏ hàng ({{totalQuantity()}})</p>
+                                   </ng-template>
+                                   <ng-template #extraTemplate>
+                                        <a (click)="onCloseShoppingCard()">
+                                             <nz-icon nzType="close" />
+                                        </a>
+                                   </ng-template>
+
+                                   <!-- <ng-template #actionSetting>
+                                        <div class="px-2">
+                                             <button type="button" class="btn btn-danger w-100 mb-1">Thanh toán</button>
+                                             <button type="button" class="btn btn-outline-secondary w-100">Xem đơn
+                                                  hàng</button>
+                                        </div>
+                                   </ng-template> -->
+                                   <!-- <ng-template #actionEdit>
+                                        <nz-icon nzType="edit" />
+                                   </ng-template> -->
+                              </nz-dropdown-menu>
+                         </ng-template>
+
+                    </p-megamenu>
+               </div>
+          </div>
+     </div>
+</header>
+
+<main>
+
+     <router-outlet></router-outlet>
+     <div class="group">
+          <nz-float-button-group nzShape="circle">
+               <!-- @for (item of socials; track $index) {
+               <nz-float-button [nzIcon]="zalo" [nzHref]="item.name === 'phone' ? 'tel:' + item.link : item.link"
+                    nzType="default" />
+
+               } -->
+
+               <nz-float-button [nzIcon]="zalo" [nzHref]="socials[0].link" nzType="default" />
+               <nz-float-button [nzIcon]="facebook" [nzHref]="socials[1].link" nzType="default" />
+               <nz-float-button [nzIcon]="messenger" [nzHref]="socials[2].link" nzType="default" />
+               <nz-float-button [nzIcon]="phone" [nzHref]="socials[3].link" nzType="default" />
+
+               <nz-float-button-top [nzVisibilityHeight]="600" />
+          </nz-float-button-group>
+
+          <ng-template #zalo>
+               <img src="assets/image/social/icons8-zalo-32.png" alt="">
+          </ng-template>
+
+          <ng-template #facebook>
+               <img src="assets/image/social/icons8-facebook-32.png" alt="">
+          </ng-template>
+          <ng-template #messenger>
+               <img src="assets/image/social/icons8-messenger-32.png" alt="">
+          </ng-template>
+          <ng-template #phone>
+               <img src="assets/image/social/icons8-phone-32.png" alt="">
+          </ng-template>
+
+     </div>
+</main>
+<footer class="mt-3 footer-container pt-2">
+     <div class="container text-center">
+          <div class="row">
+               <div class="col-12 col-lg-3 col-md-3 col-sm-12">
+                    <div class="footer-logo text-start">
+                         <a routerLink="/home">
+                              <img [src]="logoURL" alt="">
+                         </a>
+                    </div>
+               </div>
+
+               <div class="col-12 col-lg-6 col-md-6 col-sm-12">
+                    <div class="row align-items-center footer-menu">
+                         <div class="col-12 col-lg-4 col-md-4 col-sm-12">
+                              <ul class="list-group text-start">
+                                   <li class="list-group-item border-0 fw-bold">An item</li>
+                                   <li class="list-group-item border-0">A second item</li>
+                                   <li class="list-group-item border-0">A third item</li>
+                                   <li class="list-group-item border-0">A fourth item</li>
+                                   <li class="list-group-item border-0">And a fifth one</li>
+                              </ul>
+                         </div>
+                         <div class="col-12 col-lg-4 col-md-4 col-sm-12">
+                              <ul class="list-group text-start">
+                                   <li class="list-group-item border-0 fw-bold">An item</li>
+                                   <li class="list-group-item border-0">A second item</li>
+                                   <li class="list-group-item border-0">A third item</li>
+                                   <li class="list-group-item border-0">A fourth item</li>
+                                   <li class="list-group-item border-0">And a fifth one</li>
+                              </ul>
+                         </div>
+                         <div class="col-12 col-lg-4 col-md-4 col-sm-12">
+                              <ul class="list-group text-start">
+                                   <li class="list-group-item border-0 fw-bold">An item</li>
+                                   <li class="list-group-item border-0">A second item</li>
+                                   <li class="list-group-item border-0">A third item</li>
+                                   <li class="list-group-item border-0">A fourth item</li>
+                                   <li class="list-group-item border-0">And a fifth one</li>
+                              </ul>
+                         </div>
+                    </div>
+               </div>
+
+               <div class="col-12 col-lg-3 col-md-3 col-sm-12">
+                    <p class="fw-bold">Liên hệ với chúng tôi</p>
+                    <div class="footer-socials d-flex justify-content-center">
+                         <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                         <a href=""><i class="fa-brands fa-instagram"></i></a>
+                         <a href=""><i class="fa-brands fa-square-x-twitter"></i></a>
+                    </div>
+               </div>
+          </div>
+          <div>
+               <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ex, tenetur quasi temporibus dolore
+                    repudiandae id et provident dolor mollitia, nihil voluptatibus maiores modi sed nisi itaque,
+                    repellendus labore odio rerum.</p>
+          </div>
+     </div>
+</footer>

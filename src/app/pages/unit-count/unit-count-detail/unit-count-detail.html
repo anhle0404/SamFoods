@@ -1,0 +1,23 @@
+<form nz-form [nzLayout]="'vertical'" [formGroup]="validateForm" (ngSubmit)="handleOk()">
+     <div nz-row [nzGutter]="16">
+
+          <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24">
+               <nz-form-item>
+                    <nz-form-label>Mã đvt</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Mã!">
+                         <input nz-input formControlName="UnitCode" />
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+
+          <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24">
+               <nz-form-item>
+                    <nz-form-label>Tên đvt</nz-form-label>
+                    <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                         <input nz-input formControlName="UnitName" />
+                    </nz-form-control>
+               </nz-form-item>
+          </div>
+
+     </div>
+</form>

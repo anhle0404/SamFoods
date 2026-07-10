@@ -1,0 +1,123 @@
+<div class="container">
+
+     <nz-breadcrumb class="py-3">
+          <nz-breadcrumb-item>Home</nz-breadcrumb-item>
+          <nz-breadcrumb-item>Home</nz-breadcrumb-item>
+          <nz-breadcrumb-item>Home</nz-breadcrumb-item>
+     </nz-breadcrumb>
+
+
+     <div class="product-info d-flex justify-content-start">
+          <div class="card border-0 product-image w-100">
+
+               <p-galleria class="border-0" [value]="productImages" [thumbnailsPosition]="'left'"
+                    [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }"
+                    [numVisible]="5">
+                    <ng-template #item let-item>
+                         <img [src]="item.Url" style="width: 100%; display: block" />
+                    </ng-template>
+                    <!-- <ng-template #thumbnail let-item>
+                         <div class="grid gap-4 justify-center">
+                              <img [src]="item.ThumbUrl" style="width: 100%; display: block" />
+                         </div>
+                    </ng-template> -->
+               </p-galleria>
+          </div>
+          <div class="product-detail-info w-100 ms-3 ps-3">
+
+               <h3>{{product.product.ProductName}}</h3>
+
+               <div class="d-flex justify-content-between align-items-center">
+                    <p class="my-3"><span class="fw-bold me-2">SKU:</span>{{product.product.ProductCode}}</p>
+                    <button nz-button nzType="default" nzShape="circle" [ngClass]="{ active: isFavourite(product) }"
+                         (click)="onAddFavourite(product)">
+                         <i nz-icon nzType="heart"></i>
+                    </button>
+               </div>
+               <p class="my-3">{{product.product.Descriptions}}</p>
+
+               <div class="product-bottom">
+                    <div class="price d-flex justify-content-center">
+                         <p>{{ product.product.UnitPrice | number }} <small>VND</small></p>
+                    </div>
+
+                    <div class="number-buy d-flex justify-content-center">
+                         <div class="card flex justify-center">
+                              <p-inputnumber [(ngModel)]="quantityBuy" [showButtons]="true" buttonLayout="horizontal"
+                                   spinnerMode="horizontal" [inputStyle]="{ width: '3rem' }">
+                                   <ng-template #incrementbuttonicon>
+                                        <span class="pi pi-plus"></span>
+                                   </ng-template>
+                                   <ng-template #decrementbuttonicon>
+                                        <span class="pi pi-minus"></span>
+                                   </ng-template>
+                              </p-inputnumber>
+                         </div>
+                    </div>
+
+                    <div class="product-action">
+                         <button class="btn-add-to-cart" (click)="onAddToCart(product.product)">Thêm vào giỏ
+                              hàng</button>
+                         <button class="btn-buy" (click)="onAddToCart(product.product,'/cart')">Mua nhanh</button>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <div class="product-detail mt-3">
+          <nz-tabs>
+               <nz-tab nzTitle="Thông tin sản phẩm">
+                    <nz-collapse [nzBordered]="false" nzGhost>
+                         <nz-collapse-panel #p [nzHeader]="header1" [nzActive]="true" [nzExpandedIcon]="'right'">
+                              <p>{{ product.product.Descriptions }}</p>
+                              <ng-template #expandedIcon let-active>
+                                   {{ active }}
+                                   <nz-icon nzType="caret-right" class="ant-collapse-arrow"
+                                        [nzRotate]="p.active() ? 90 : -90" />
+                              </ng-template>
+
+                              <ng-template #header1>
+                                   <h6>Mô tả</h6>
+                              </ng-template>
+                         </nz-collapse-panel>
+
+                         <nz-collapse-panel #p [nzHeader]="header2" [nzActive]="true" [nzExpandedIcon]="'right'">
+                              <p>{{ product.product.StorageInstructions }}</p>
+                              <ng-template #expandedIcon let-active>
+                                   {{ active }}
+                                   <nz-icon nzType="caret-right" class="ant-collapse-arrow"
+                                        [nzRotate]="p.active() ? 90 : -90" />
+                              </ng-template>
+                              <ng-template #header2>
+                                   <h6>Cách bảo quản</h6>
+                              </ng-template>
+                         </nz-collapse-panel>
+                    </nz-collapse>
+               </nz-tab>
+               <nz-tab nzTitle="Nguyên liệu">
+                    <nz-list nzSize="small">
+                         @for (item of product.productIngres; track item) {
+                         <nz-list-item>
+                              <p class="">
+                                   <span class="fw-bold">{{ item.IngredientName }}:</span>
+                                   <span>{{item.Quantity}} ({{item.UnitCountID}})</span>
+                              </p>
+                         </nz-list-item>
+                         }
+                    </nz-list>
+               </nz-tab>
+               <nz-tab nzTitle="Quy trình chế biến">
+                    <nz-list nzSize="small">
+                         @for (item of product.productProcess; track item) {
+                         <nz-list-item>
+                              <p class="">
+                                   <span class="fw-bold">{{ item.StepName }}:</span><br>
+                                   <span>{{item.Description}}</span>
+                              </p>
+                         </nz-list-item>
+                         }
+                    </nz-list>
+               </nz-tab>
+          </nz-tabs>
+     </div>
+</div>

@@ -1,0 +1,46 @@
+::ng-deep .ant-btn-circle.active {
+     border-color: var(--primary-color);
+}
+
+::ng-deep .ant-btn-circle.active>i {
+     color: var(--primary-color);
+}
+
+.price {
+     font-weight: bold;
+     color: var(--primary-color);
+}
+
+.price small {
+     font-size: 11px;
+     font-weight: normal !important;
+}
+
+.product-action {
+     padding: 0.5rem 6rem;
+}
+
+.product-action>button {
+     width: 100%;
+     margin-top: 10px;
+     padding: 1rem 0;
+     border: 1px solid #ccc;
+     background: #fff;
+     cursor: pointer;
+     transition: 0.3s;
+     font-weight: bold;
+}
+
+.product-action>.btn-add-to-cart {
+     background-color: #3c3c43;
+     color: #fff;
+}
+
+.product-action>.btn-add-to-cart:hover {
+     background: var(--primary-color);
+     color: #fff;
+}
+
+.product-action>.btn-buy:hover {
+     background: whitesmoke;
+}

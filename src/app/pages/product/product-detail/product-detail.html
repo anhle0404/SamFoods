@@ -1,0 +1,230 @@
+<form nz-form [nzLayout]="'vertical'" [formGroup]="validateForm" (ngSubmit)="handleOk()">
+
+     <nz-tabs>
+          <nz-tab nzTitle="Thông tin sản phẩm">
+               <div class="card p-2">
+                    <div nz-row [nzGutter]="16">
+                         <div nz-col nzXs="24" nzSm="12" nzMd="16" nzLg="16">
+                              <nz-form-item>
+                                   <nz-form-label>Danh mục</nz-form-label>
+                                   <nz-form-control nzErrorTip="">
+                                        <nz-tree-select [nzNodes]="categoryNodes" nzShowSearch nzPlaceHolder="Danh mục"
+                                             nzVirtualHeight="20vh" nzHideUnMatched="true"
+                                             formControlName="CategoryID" />
+                                   </nz-form-control>
+                              </nz-form-item>
+                         </div>
+
+                         <div nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="8">
+                              <nz-form-item>
+                                   <nz-form-label>Stt</nz-form-label>
+                                   <nz-form-control nzErrorTip="Vui lòng nhập Stt!">
+                                        <nz-input-number class="w-100" formControlName="STT" nzMin="1" />
+                                   </nz-form-control>
+                              </nz-form-item>
+                         </div>
+                    </div>
+
+                    <div nz-row [nzGutter]="16">
+                         <div nz-col nzXs="24" nzSm="8" nzMd="6" nzLg="6">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>Mã sản phẩm</nz-form-label>
+                                   <nz-form-control nzErrorTip="Vui lòng nhập Mã!">
+                                        <input nz-input formControlName="ProductCode" />
+                                   </nz-form-control>
+                              </nz-form-item>
+                         </div>
+
+                         <div nz-col nzXs="24" nzSm="8" nzMd="6" nzLg="12">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>Tên sản phẩm</nz-form-label>
+                                   <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                                        <input nz-input formControlName="ProductName" />
+                                   </nz-form-control>
+                              </nz-form-item>
+                         </div>
+
+                         <div nz-col nzXs="24" nzSm="8" nzMd="6" nzLg="6">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>Nguồn gốc</nz-form-label>
+                                   <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                                        <input nz-input formControlName="Origin" />
+                                   </nz-form-control>
+                              </nz-form-item>
+                         </div>
+                    </div>
+
+                    <div nz-row [nzGutter]="16">
+                         <div nz-col nzXs="24" nzSm="12" nzMd="6" nzLg="6">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>Tình trạng</nz-form-label>
+                                   <nz-select class="w-100" nzShowSearch nzAllowClear nzPlaceHolder="--Tình trạng--"
+                                        formControlName="Status">
+                                        <nz-option [nzLabel]="'Còn hàng'" [nzValue]="1" />
+                                        <nz-option [nzLabel]="'Hết hàng'" [nzValue]="2" />
+                                        <nz-option [nzLabel]="'Hàng mới'" [nzValue]="3" />
+                                   </nz-select>
+                              </nz-form-item>
+                         </div>
+                         <div nz-col nzXs="24" nzSm="12" nzMd="6" nzLg="6">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>Đơn giá</nz-form-label>
+                                   <nz-input-number class="w-100" formControlName="UnitPrice" nzMin="1" />
+                              </nz-form-item>
+                         </div>
+                         <div nz-col nzXs="24" nzSm="12" nzMd="6" nzLg="6">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>Trọng lượng</nz-form-label>
+                                   <nz-input-number class="w-100" formControlName="Weight" nzMin="1" />
+                              </nz-form-item>
+                         </div>
+
+                         <div nz-col nzXs="24" nzSm="12" nzMd="6" nzLg="6">
+                              <nz-form-item>
+                                   <nz-form-label nzRequired>ĐVT</nz-form-label>
+                                   <nz-select class="w-100" nzShowSearch nzAllowClear nzPlaceHolder="--Đơn vị tính--"
+                                        formControlName="UnitCountID">
+                                        <!-- <nz-option nzLabel="G" nzValue="1" />
+                                                       <nz-option nzLabel="Kg" nzValue="2" /> -->
+                                        @for (item of unitCounts; track $index) {
+                                        <nz-option [nzLabel]="item.UnitName" [nzValue]="item.ID" />
+                                        }
+                                   </nz-select>
+                              </nz-form-item>
+                         </div>
+                    </div>
+
+                    <div nz-row [nzGutter]="16">
+                         <div nz-col nzXs="24" nzSm="12" nzMd="12" nzLg="12">
+                              <nz-form-item>
+                                   <nz-form-label>Mô tả</nz-form-label>
+                                   <nz-input-wrapper nzAllowClear>
+                                        <textarea nz-input formControlName="Descriptions"></textarea>
+                                   </nz-input-wrapper>
+                              </nz-form-item>
+                         </div>
+
+                         <div nz-col nzXs="24" nzSm="12" nzMd="12" nzLg="12">
+                              <nz-form-item>
+                                   <nz-form-label>Cách bảo quản</nz-form-label>
+                                   <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                                        <textarea nz-input formControlName="StorageInstructions"></textarea>
+                                   </nz-form-control>
+                              </nz-form-item>
+                         </div>
+                    </div>
+               </div>
+          </nz-tab>
+
+          <nz-tab nzTitle="Thành phần/ Nguyên liệu">
+               <div formArrayName="ProductIngredients">
+                    <div *ngFor="let item of ingredients.controls;let i = index" [formGroupName]="i"
+                         class="card p-2 mb-2">
+                         <div nz-row [nzGutter]="16">
+                              <div nz-col nzXs="24" nzSm="24" nzMd="8" nzLg="12">
+                                   <nz-form-item>
+                                        <nz-form-label nzRequired>Tên nguyên liệu</nz-form-label>
+                                        <nz-form-control nzErrorTip="Vui lòng nhập Tên!">
+                                             <nz-input-wrapper>
+                                                  <nz-icon nzInputAddonBefore nzType="delete" class="text-danger" />
+                                                  <input nz-input formControlName="IngredientName" />
+                                             </nz-input-wrapper>
+                                        </nz-form-control>
+                                   </nz-form-item>
+                              </div>
+                              <div nz-col nzXs="24" nzSm="24" nzMd="8" nzLg="6">
+                                   <nz-form-item>
+                                        <nz-form-label nzRequired>Số lượng</nz-form-label>
+                                        <nz-form-control nzErrorTip="Vui lòng nhập Số lượng!">
+                                             <!-- <input nz-input formControlName="Quantity" /> -->
+                                             <nz-input-number class="w-100" formControlName="Quantity" nzMin="1" />
+                                        </nz-form-control>
+                                   </nz-form-item>
+                              </div>
+
+                              <div nz-col nzXs="24" nzSm="24" nzMd="8" nzLg="6">
+                                   <nz-form-item>
+                                        <nz-form-label nzRequired>ĐVT</nz-form-label>
+                                        <nz-form-control nzErrorTip="Vui lòng nhập ĐVT!">
+                                             <!-- <input nz-input formControlName="UnitCountID" /> -->
+                                             <nz-select class="w-100" nzShowSearch nzAllowClear
+                                                  nzPlaceHolder="--Đơn vị tính--" formControlName="UnitCountID">
+                                                  <!-- <nz-option nzLabel="G" nzValue="1" />
+                                                  <nz-option nzLabel="Kg" nzValue="2" /> -->
+
+                                                  @for (item of unitCounts; track $index) {
+                                                  <nz-option [nzLabel]="item.UnitName" [nzValue]="item.ID" />
+                                                  }
+                                             </nz-select>
+                                        </nz-form-control>
+                                   </nz-form-item>
+                              </div>
+
+                         </div>
+                    </div>
+               </div>
+
+               <button nz-button nzType="dashed" type="button" (click)="addIngredient()">
+                    <nz-icon nzType="plus" /> Thêm nguyên liệu
+               </button>
+          </nz-tab>
+          <nz-tab nzTitle="Quy trình chế biến">
+               <div formArrayName="ProductProcessingRecipes">
+                    <div *ngFor="let itema of processRecipes.controls;let i = index" [formGroupName]="i"
+                         class="card p-2 mb-2">
+                         <div nz-row [nzGutter]="16">
+                              <div nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="8">
+
+                                   <nz-form-item>
+                                        <nz-form-label nzRequired>Bước</nz-form-label>
+                                        <nz-form-control nzErrorTip="Vui lòng nhập Số bước!">
+                                             <nz-input-number class="w-100" formControlName="Step" nzMin="1" />
+                                             <!-- <nz-input-wrapper>
+                                                  <nz-icon nzInputAddonBefore nzType="delete" class="text-danger" />
+                                                  <input nz-input formControlName="Step" />
+                                             </nz-input-wrapper> -->
+                                        </nz-form-control>
+                                   </nz-form-item>
+                              </div>
+                              <div nz-col nzXs="24" nzSm="12" nzMd="16" nzLg="16">
+                                   <nz-form-item>
+                                        <nz-form-label nzRequired>Tên bước</nz-form-label>
+                                        <nz-form-control nzErrorTip="Vui lòng nhập Tên bước!">
+                                             <input nz-input formControlName="StepName" />
+                                        </nz-form-control>
+                                   </nz-form-item>
+                              </div>
+                         </div>
+
+                         <div nz-row [nzGutter]="16">
+                              <div nz-col nzXs="24" nzSm="24" nzMd="24" nzLg="24">
+                                   <nz-form-item>
+                                        <nz-form-label nzRequired>Mô tả</nz-form-label>
+                                        <nz-form-control nzErrorTip="Vui lòng nhập Mô tả!">
+                                             <!-- <input nz-input formControlName="Description" /> -->
+                                             <textarea nz-input formControlName="Description"></textarea>
+                                        </nz-form-control>
+                                   </nz-form-item>
+                              </div>
+                         </div>
+                    </div>
+
+                    <button nz-button nzType="dashed" type="button" (click)="addProcessRecipe()">
+                         <nz-icon nzType="plus" /> Thêm quy trình
+                    </button>
+               </div>
+
+          </nz-tab>
+          <nz-tab nzTitle="Ảnh">
+               <nz-upload nzAction="https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload" nzListType="picture"
+                    [(nzFileList)]="productFileList" nzMultiple="" [nzRemove]="onRemoveFile">
+                    <button nz-button type="button">
+                         <nz-icon nzType="upload" />
+                         Chọn ảnh
+                    </button>
+               </nz-upload>
+          </nz-tab>
+     </nz-tabs>
+
+
+</form>

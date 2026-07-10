@@ -1,0 +1,248 @@
+.header-login-icon {
+     margin-right: .5rem;
+     color: var(--primary-color);
+}
+
+.header-link {
+     font-weight: bold;
+     color: var(--primary-color);
+     text-decoration: none;
+}
+
+.header-link:hover {
+     text-decoration: underline;
+}
+
+.header-container {
+     background: var(--primary-color) !important;
+     /* position: fix;
+     top: 0; */
+}
+
+.header-container>.card {
+     background: transparent !important;
+     border-radius: 0 !important;
+     border: 0 !important;
+}
+
+.p-megamenu {
+     /* justify-content: center; */
+     background: transparent !important;
+     border-radius: 0 !important;
+     border: 0 !important;
+     /* font-weight: bold; */
+}
+
+::ng-deep .p-megamenu-root-list>.p-megamenu-item>.p-megamenu-item-content {
+     color: #fff !important;
+}
+
+::ng-deep .p-megamenu-submenu-label {
+     color: #000;
+}
+
+::ng-deep .p-megamenu-item-active-color {
+     color: var(--primary-color) !important;
+}
+
+::ng-deep .p-megamenu-item:not(.p-disabled)>.p-megamenu-item-content:hover {
+     background: none !important;
+     /* text-decoration: underline; */
+}
+
+::ng-deep .p-megamenu-end {
+     width: 30% !important;
+}
+
+/* ::ng-deep .ant-card {
+     width: 45vh !important;
+}
+
+::ng-deep .ant-card-body {
+     height: 50vh !important;
+     overflow: auto;
+} */
+
+:host ::ng-deep .ant-carousel .slick-list,
+:host ::ng-deep .ant-carousel .slick-track,
+:host ::ng-deep .ant-carousel .slick-slide,
+:host ::ng-deep .ant-carousel .slick-slide>div {
+     height: auto !important;
+     /* max-height: 555px !important; */
+     max-height: 57vh !important;
+     /* width: 100% !important; */
+     background-color: whitesmoke;
+     display: flex;
+     /* justify-content: center; */
+     align-items: center;
+}
+
+:host ::ng-deep .ant-carousel {
+     height: auto !important;
+}
+
+[nz-carousel-content] {
+     height: auto;
+}
+
+
+.footer-container {
+     background-color: whitesmoke;
+}
+
+::ng-deep .footer-menu .list-group .list-group-item {
+     background-color: whitesmoke !important;
+}
+
+.footer-logo>a>img {
+     width: 50%;
+}
+
+.footer-socials>a {
+     color: black;
+}
+
+.footer-socials>a>i {
+     font-size: xx-large;
+}
+
+
+.new-arrivals-slider {
+     margin-top: 3rem;
+}
+
+::ng-deep .p-carousel-item {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     /* background-color: aqua; */
+     padding: 1rem;
+}
+
+.product-card {
+     width: 180px;
+     position: relative;
+     background: #fff;
+     /* padding: 10px; */
+     /* border: 1px solid #eee; */
+     transition: 0.3s;
+}
+
+.product-card:hover {
+     /* box-shadow: 0 0.5rem 1rem #80001c; */
+     box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+
+}
+
+
+.badge {
+     position: absolute;
+     top: 0;
+     left: 0;
+     background: var(--primary-color);
+     color: #fff;
+     font-size: 12px;
+     padding: 0.5rem 1rem;
+     border-radius: 0 !important;
+     font-weight: bold;
+}
+
+.product-img {
+     width: 100%;
+     /* aspect-ratio: 1/1; */
+     background: #f5f5f5;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     height: 250px;
+}
+
+.product-img img {
+     max-width: 100%;
+     max-height: 100%;
+     object-fit: fill;
+     height: 250px;
+     /* width: 100%; */
+}
+
+.product-name {
+     margin-top: 10px;
+     font-size: 14px;
+     height: 40px;
+     overflow: hidden;
+     display: -webkit-box;
+     -webkit-line-clamp: 2;
+     -webkit-box-orient: vertical;
+}
+
+.product-name>a {
+     color: #000;
+     text-decoration: none;
+}
+
+.product-name>a:hover {
+     color: var(--primary-color);
+}
+
+.product-bottom {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-top: 10px;
+}
+
+.price {
+     font-weight: bold;
+     color: var(--primary-color);
+}
+
+.price small {
+     font-size: 11px;
+     font-weight: normal !important;
+}
+
+.favorite {
+     width: 30px;
+     height: 30px;
+     border: 1px solid #ddd;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     cursor: pointer;
+}
+
+.favorite:hover {
+     color: var(--primary-color);
+     border-color: var(--primary-color);
+}
+
+.favorite.active {
+     color: var(--primary-color);
+     border-color: var(--primary-color);
+}
+
+.btn-buy {
+     width: 100%;
+     margin-top: 10px;
+     padding: 8px;
+     border: 1px solid #ccc;
+     background: #fff;
+     cursor: pointer;
+     transition: 0.3s;
+     font-weight: bold;
+}
+
+.btn-buy:hover {
+     background: var(--primary-color);
+     color: #fff;
+}
+
+::ng-deep .p-carousel-indicator-list {
+     display: none !important;
+}
+
+
+::ng-deep .ant-float-btn-body .ant-float-btn-content .ant-float-btn-icon {
+     width: 100% !important;
+}
